@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "单点无边图既连通又无环。空顶点类型的图因 Connected 要求非空而无法满足 IsTree。不同阶数仍可取作 G、H，完整系数相等才迫使阶数相同。",
+      "clause": "finite-nonempty-simple-trees",
+      "conclusion": "这些绑定覆盖原文的任意一对有向树的底图。给定两张有限无向简单树，各自加上取向即可进入命题。反向从任意 Lean 输入读出这样一对底图。",
+      "definitions": "SimpleGraph 的邻接为对称且无自环的二元关系，对同一对顶点只记录有无边。IsTree 包含连通性与无环性。Mathlib 的 Connected 含顶点类型非空，所以 IsTree 同时落实非空条件。",
+      "dependencies": "Fintype、SimpleGraph、SimpleGraph.IsTree、SimpleGraph.Connected。双射换底保持邻接、路径和环。",
+      "hypotheses": "有限性来自 Fintype，非空性与树性来自各自的 IsTree。G 和 H 的阶数、标号和根均无预设。",
+      "nonvacuity": "G 可取单点树，H 也可取由两个顶点及一条边组成的树。各自都可以赋予合法取向。",
+      "quantifiers": "V 与 W 是在独立宇宙中的任意有限顶点类型，各有自己的 Fintype 实例。随后独立全称量化两张图，并分别要求它们为树。任意有限顶点集可经双射搬到相应宇宙中的有限类型，构造和系数都随该双射搬运。",
+      "scope_and_credit": "逐字证据在 README 第 5 行与 Target 第 20 至 22 行。原文 §1 的 Conjecture 1.1 紧接着用任意两棵有向树写出非同构形式。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单点树只有空弧关系。三顶点路径既可从中点向两端定向，也可从两端向中点定向，后者有两个源点。",
+      "clause": "arbitrary-orientations",
+      "conclusion": "原文对任意两棵有向树的比较落实为逐对的独立全称取向。允许 G 与 H 是同一个带标号的底图，同时考察它们的不同取向。",
+      "definitions": "treeOrientation G 的元素给出 G 全部边的一个方向分配。两个绑定各指定一份这样的弧关系，随后分别由各自的关系计算一个函数。",
+      "dependencies": "第 7 至 10 行的 treeOrientation 子类型和第 23 行的依赖全称绑定。取向无环来自底层树无环。",
+      "hypotheses": "取向可以有多个源点和汇点。底图无环，因此任意取向均无有向环。此处没有额外的根、单源或选定方向条件。",
+      "nonvacuity": "有限顶点可线性排序，把每条边指向较大的端点即可构造一个取向。两条边的路径已有四个方向分配可供比较。",
+      "quantifiers": "固定任意满足 IsTree 的 G 和 H 后，对 D、E 独立进行全称量化。D 的底图是 G，E 的底图是 H。系数相等是每个已给定取向对的蕴含前提。",
+      "scope_and_credit": "逐字证据在 README 第 5 行与 Target 第 23 行。Conjecture 1.1 比较两个单独的函数。§5.4 的 Question 5.5 对每张底图收集所有取向的函数多重集。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=3 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=20",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a=b 时邻接为假。a、b 不邻接时也为假。两种情形的方向析取均为假。每条实际边则有两个各自可选的方向。",
+      "clause": "one-direction-per-edge",
+      "conclusion": "对每条无向边指定恰好一个真方向可构造满足两个约束的布尔关系。反过来从任何满足约束的布尔关系都能读出每条边的唯一方向。两种操作互逆。",
+      "definitions": "布尔值 true 表示弧 a→b。若 a 与 b 相邻，邻接等价要求两个方向至少一个为真。若 a→b 为真，反向布尔值必须为 false，故至多一个为真。",
+      "dependencies": "SimpleGraph.Adj、Bool 的 true 与 false 互异，以及子类型的两个条件。",
+      "hypotheses": "因为 SimpleGraph 的邻接对称且无自环，非边上的两个方向都为假，自环也为假。",
+      "nonvacuity": "对一条连接 a、b 的边，仅令 arcs a b 为 true 便得到一个取向。仅令 arcs b a 为 true 得到另一取向。",
+      "quantifiers": "每个取向对其底图顶点的每一个有序对 a、b 指定一个布尔值。邻接等价与反向排除都须对所有 a、b 成立。",
+      "scope_and_credit": "逐字证据在 README 第 13 行与 Target 第 8 至 10 行。此编码把 Conjecture 1.1 的有向树接到 Definition 2.1 的有向边集合。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=3 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 色号 0 对应论文色号 1。单点树任意色号都合法。有边时整图只用一种颜色不合法，非相邻顶点仍可同色。",
+      "clause": "proper-colorings",
+      "conclusion": "重编号给出 Lean 正规着色与论文正规着色的一一对应。迁移色指数并保留上升次数后，每个固定指标下参与计数的着色也逐一对应。",
+      "definitions": "论文使用正整数颜色。令论文色号为 c(a)+1，逆变换是正整数色号减一。该双射保留相等、不等和严格次序，且第 i 个 Lean 色位对应论文中第 i+1 个色位。",
+      "dependencies": "邻接蕴含异色的谓词，以及自然数加一到正整数的保序双射。该双射同时搬运上升统计和颜色重数。",
+      "hypotheses": "正规性只要求实际边的两个端点异色。无向邻接与取向中存在一个方向等价，因此逐边检查与逐弧检查给出同一类正规着色。",
+      "nonvacuity": "任意有限顶点类型都可为不同顶点选择不同的自然数，得到正规着色。一条边可用 Lean 色号 0、1，对应论文的 1、2。",
+      "quantifiers": "给定 G 的一个取向和一对系数指标 k、m，候选着色是任意映射 c : V → ℕ。正规性条件对底图的所有相邻顶点成立。E 侧用同一定义和 H 的邻接。",
+      "scope_and_credit": "逐字证据在 README 第 13 行与 Target 第 14 至 15 行。论文 §1 的 (1) 与 §2.1 的 Definition 2.1 采用正整数正规着色。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=2 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 0 可出现。任意取向无有向环，逆拓扑顺序着色使每条弧下降，拓扑顺序着色使每条弧上升。k 超过边数时计数为零。",
+      "clause": "ascent-degree",
+      "conclusion": "基数恰等于 asc_D(c)，所以等式 card = k 选出恰好在 t 的第 k 次方贡献的着色。每个 E 侧系数使用 E 自己的弧集合。",
+      "definitions": "过滤条件 D.val p.1 p.2 = true ∧ c p.1 < c p.2 精确给出 Definition 2.1 的 ascent。每条弧只有一个有序对，且每个有序对在 Finset.univ 中只出现一次。",
+      "dependencies": "有限顶点类型的乘积、Finset.univ、filter、card 及自然数严格次序。",
+      "hypotheses": "方向来自当前取向。正规着色约束保证边端点异色。色号加一严格保序，因此比较结果在两种编号下相同。",
+      "nonvacuity": "单弧从 a 指向 b 时，令 c(a)=0、c(b)=1 得一次上升，互换两个颜色得到零次上升。",
+      "quantifiers": "每个候选着色都对 V × V 的全部有序对作一次过滤。只有弧存在且沿弧颜色严格增加的有序对进入有限集，集的基数与当前给定的 k 比较。",
+      "scope_and_credit": "逐字证据在 README 第 13 行与 Target 第 16 行。论文 Definition 2.1 将此定义归于 Ellzey，并在公式 (2) 用它作 t 的指数。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=0 时非空树没有可行着色。若颜色指数之和与顶点数不同，颜色类划分顶点集给出矛盾，纤维也为空。若多个正规着色产生同一单项式，基数将它们各计一次。",
+      "clause": "monomial-coefficient",
+      "conclusion": "三个条件同时成立恰好表示该着色的单项式为指定的 t 次数与颜色幂积。Nat.card 计算有限纤维的真实基数，因此得到论文公式中的该项系数，即使总体着色空间可无限。",
+      "definitions": "每个正规着色对公式 (2) 贡献一个权重为一的项。颜色 i 的指数是满足 c(a)=i 的顶点数，等于过滤顶点所得的基数。Lean 色 i 的指数 m i 对应论文色 i+1 的指数。",
+      "dependencies": "Nat.card、ℕ →₀ ℕ 的有限支撑、过滤顶点数和有序对数，以及在有限顶点集上取值于有限支撑的函数空间。",
+      "hypotheses": "若某颜色 i 被使用，其过滤顶点集必非空，于是 m i>0。因此计数子类型中的着色都取值于 m.support。顶点集和支撑均有限，符合条件的着色可单射到两者间的映射空间，故计数子类型有限。",
+      "nonvacuity": "对于单弧和两种颜色各用一次的指标，顺着弧使用递增色的着色为 k=1 的唯一元素，逆着弧使用递增色的着色为 k=0 的唯一元素。",
+      "quantifiers": "固定 D、k、m 时，Nat.card 数出同时满足正规性、指定上升次数以及所有颜色重数条件的着色。指标 i 遍历全部自然数，包含 m 的支撑外坐标。",
+      "scope_and_credit": "逐字证据在 README 第 15 至 17 行与 Target 第 14 至 17 行。逐色指数和 t 的权重来自 Ellzey 的定义，按 Aval、Djenabou 与 McNamara 的 Definition 2.1 及 (2) 核对。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "超出可能的 t 次数和顶点总数的指标仍在量词内，系数按空纤维取零。任意较大的色号均可在有限支撑中出现。",
+      "clause": "full-coefficient-equality",
+      "conclusion": "在两边使用相同的色号双射后，公式 (2) 相等当且仅当所有这些单项式系数相等。一个有非零系数的指标的颜色指数总和等于顶点数。同一非零系数出现于两侧时，两图顶点数因此相同。",
+      "definitions": "ℕ →₀ ℕ 是有限支撑的自然数值函数。令论文第 j 个色指数为 Lean 的 m(j−1)，便与正整数色标上的有限支撑指数逐个对应。t 指数 k 保持原值。",
+      "dependencies": "形式级数的逐单项式相等、Finsupp 的指数编码与上一条的有限计数对应。",
+      "hypotheses": "每个指定指数的系数都是有限着色纤维的基数。定义域覆盖任意有限支撑色指数及所有 t 次数。",
+      "nonvacuity": "同一取向经任意顶点重标后仍有相等的系数表。对单点树，每个恰用一个颜色一次且 k=0 的指标系数均为一。",
+      "quantifiers": "在任意固定取向 D、E 下，假设对每个 k : ℕ 与每个 m : ℕ →₀ ℕ 两侧系数都相等。同一对指标同时用于两侧。",
+      "scope_and_credit": "逐字证据在 README 第 17 行与 Target 第 24 至 25 行。原文比较带 t 的完整 X。§2.1 另指出 t=1 给出 Stanley 的无向不变量。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=3 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单点树由唯一双射满足弧条件。三顶点路径的向内星形和向外星形底图相同，出度多重集各异，结论所要求的双射无法匹配它们。",
+      "clause": "directed-isomorphism",
+      "conclusion": "逐有序对的双向弧条件恰是有向图同构。由两个方向的析取还得到底图同构。原文断言有向非同构推出 X 不等，取逆否即得这里的系数相等推出有向同构。反过来这条蕴含的逆否恢复原文陈述。",
+      "definitions": "V ≃ W 提供双射及逆映射。布尔弧谓词以当且仅当对应，f 保留弧且反映弧。对目标顶点对取逆像即得到逆映射下的弧保持性。",
+      "dependencies": "Equiv、布尔弧谓词、取向与底图邻接的等价、以及经典逆否。",
+      "hypotheses": "两个取向均满足方向编码，且完整系数表相等。两张底图的无向邻接各是两个方向的析取。",
+      "nonvacuity": "将一棵有向树经顶点双射搬运到另一顶点类型，由该双射传送着色，保留每项颜色指数和上升次数。此时系数前提成立，同一双射见证结论。",
+      "quantifiers": "给定满足前提的两棵有向树，存在一个共同适用的顶点双射 f。随后对源图的每个有序顶点对 a、b 要求同一条弧等价式。",
+      "scope_and_credit": "逐字证据在 README 第 5 行与 Target 第 26 行。Conjecture 1.1 的发表者为 Aval、Djenabou 与 McNamara，紧邻的出处说明把先前提问归给文献 [1]。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=3",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2abd9cd5458d19867681baa2f51a82ac38982942a581dd40c9f5efbacf173898",
+  "repository": "lean4human/L4H-20261214-222949-122D-ChromaticQuasisymmetricFunctionsDistinguishDirectedTrees",
+  "reviewer_operation": "site-review-Z_5cvTeTkD2Sh6TCVnNL4S_Q8G14PruY_FaBSjPGZQA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-222949-122D-ChromaticQuasisymmetricFunctionsDistinguishDirectedTrees。review-context.json 与 HTTP 200 的 review-envelope.json 正文一致，状态为 awaiting_review，冻结修订为 1，源提交为 2fce2a0b1a64f5fe4e94e253ed6d76e61d40f726。registered-context.json 的 HTTP 200 正文给出同一题号、修订和仓库，publicationUrl 固定了同一提交。README 第 1、5、9、13 至 17 行的标题、命题、出处和定义与发布请求及管理登记正文和预览逐字相符，中文登记与发布请求的中文翻译也一致。冻结 Target.lean 与实施件的 Target.lean、发布请求和登记的 leanStatement 解码字节相同，含末尾换行。实算 Target 的 SHA-256 为 c22eccdb1da6c41857b53d48afe7a73fb40117b5b0a3af5d0885c740f03a820c，与冻结坐标相同。冻结 README 的 SHA-256 为 c0da9fe0b2146b5c47c1ca5fb8f3951980871a3a552bcc5c41a9c71de10d0376。\n\n使用 DOI 10.5802/alco.273 的固定期刊 PDF，其 SHA-256 为 61562443afd2f4e1a2f9cc24ade35e06a82609c514df6f8ee7bb9db2f5b12e5c，与本题 identity.json 和同篇论文档案 identity.json 一致。PDF 第 2 页是期刊第 595 页，载明作者、刊卷页码、Stanley 的背景以及 Shareshian–Wachs 到 Ellzey 的推广。PDF 第 3 页即期刊第 596 页，§1 猜想 1.1 的原句为“X_{\\vec G}(\\mathbf{x},t) distinguishes directed trees.”（函数记号按 TeX 转写）。紧接一段明确说有向树不相互同构则两个函数不同。取逆否得到冻结题面。PDF 第 4 页即期刊第 597 页的 §2.1 Definition 2.1 与 (2) 给出正整数正规着色、严格上升计数与色幂积。取向恰给每边指定一个方向。平移色号保持正规性及上升并逐项搬运系数。第 20 至 26 行完整保留两棵树及其取向的任意性、全系数相等前提和有向同构结论。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=2 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=3 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=4 https://github.com/lean4human/L4H-20261214-222949-122D-ChromaticQuasisymmetricFunctionsDistinguishDirectedTrees/blob/2fce2a0b1a64f5fe4e94e253ed6d76e61d40f726/lean/targets/proposition/Target.lean#L20-L26\n\n猜想正上方写有“it is stated as a question in [1]”。PDF 第 20 页即期刊第 613 页的参考文献 [1] 指 Per Alexandersson 与 Robin Sulzgruber 的《P-partitions and p-positivity》，刊于 International Mathematics Research Notices，2021 年第 14 期，10848–10907 页。先前提问的归属以该引文核对。Aval、Djenabou 与 McNamara 为冻结发表出处的作者。登记中出处条目的 sourceYear 2023 对应本篇期刊版，proposers 两名作者对应 [1]。Definition 2.1 引用 [8]，其作者为 Brittney Ellzey。论文说明这一有向图定义在无有向环时与 Shareshian–Wachs 的不变量一致，涵盖此处所有树取向。上述归功与登记中的 references 和 priorCredit 一致。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=2 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=3 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=4 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=20\n\n§5.1 第 611 页提出直接处理 1.1 的证明方向。最高 t 次数的系数给出严格 P-分拆枚举，原文据此以 Conjecture 1.2 蕴含 1.1。Question 5.5 位于 §5.4、第 613 页，前提是全部取向的函数多重集相等，结论是无向底图同构。由 1.1 可取多重集中的任一匹配继而得到底图同构。随附档案记载的 AvalOrientationMultiset.result 针对 5.5。其选择一个向外取向、匹配另一侧并应用根树重建的路线使用第一侧向外这一额外性质，不能覆盖 1.1 中两个任意取向的情形。本题实施件是猜想的 Target 声明。充分性判断限于来源、归功、静态数学对应和提交格式。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=6 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=18 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=20 https://github.com/the-omega-institute/trureturing/blob/a5d293b4afa09518582f059f4c4d38be265dcee4/Problems/aval-djenabou-mcnamara-2023-orientation-multiset.md https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Combinatorics/Graph/Coloring/AvalOrientationMultiset.lean#L176-L185\n\n以冻结回执 frozen-receipts-0384/remark3Item2/remark3Item2 下的 request.json、response.json、after.json 和 disclosure.json 核对实际接受格式。回执为 HTTP 200，后续状态 submitted，修订从 1 变为 2 且源提交及 Target 摘要一致，披露 outcome 为 accepted。去掉独立的 agentDisclosure 传输字段后，按键排序、紧凑序列化并用 UTF-8 重算请求 SHA-256，得到 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与披露的 requestDigest 相同。本证据采用该摘要覆盖的字段与类型，包括冻结三坐标、review_scope、只含 motivation、credit、contribution 的英中纯文本 reading、逐字 clauses，以及 disposition 为 supported 且逐条 verdict 为 matches 的 audit。每项证据均核验为 README 与 Target 的连续原文子串，审计条目按相同 ID 对应。",
+  "source_digest": "c0da9fe0b2146b5c47c1ca5fb8f3951980871a3a552bcc5c41a9c71de10d0376",
+  "target_id": "proposition"
+}
