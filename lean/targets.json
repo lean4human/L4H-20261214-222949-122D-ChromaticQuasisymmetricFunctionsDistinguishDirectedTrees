@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c22eccdb1da6c41857b53d48afe7a73fb40117b5b0a3af5d0885c740f03a820c",
-      "source": {
-        "revision": "2fce2a0b1a64f5fe4e94e253ed6d76e61d40f726",
-        "path": "README.md",
-        "sha256": "c0da9fe0b2146b5c47c1ca5fb8f3951980871a3a552bcc5c41a9c71de10d0376",
-        "authors": [
-          "Jean-Christophe Aval",
-          "Karimatou Djenabou",
-          "Peter R. W. McNamara"
-        ],
-        "locator": "Conjecture One dot One in Section One, journal page 596. The coloring invariant is defined in Subsection Two dot One, journal page 597.",
-        "prior_credit": "Aval, Djenabou, and McNamara state the conjecture and credit Per Alexandersson and Robin Sulzgruber with posing it earlier. The paper uses Brittney Ellzey’s directed-graph version of the chromatic quasisymmetric function, which agrees with the Shareshian and Wachs invariant for acyclic digraphs."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ and $H$ be arbitrary finite nonempty undirected simple trees, and let $D$ and $E$ be arbitrary orientations of $G$ and $H$, respectively. Prove that if $X_D(\\mathbf{x},t)=X_E(\\mathbf{x},t)$, then there is a bijection $f\\colon V(G)\\to V(H)$ such that, for all $u,v\\in V(G)$, the arc $u\\to v$ belongs to $D$ if and only if $f(u)\\to f(v)$ belongs to $E$.",
@@ -37,7 +23,45 @@
           "title": "染色拟对称函数区分有向树",
           "value": "这个猜想问保留着色上升统计量的完整染色不变量，能否在有向图同构的意义下确定底层树及其每条边的方向。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "单点树有唯一空弧取向并给出只含 t 零次项的函数。IsTree 排除空树。支持集为空、色指数总和错误或 k 超过边数时，相关着色纤维为空。",
+        "correspondence": {
+          "conclusion": "存在同一个顶点双射，使每一个有序顶点对的弧存在性在 D 与 E 间双向对应。取逆否还原到原文的有向非同构推出函数不同。",
+          "correspondence": "Target 用独立有限类型上的 SimpleGraph.IsTree 和取向子类型实现两层对象量词。着色统一将 Lean 色号 i 对应到论文色号 i+1。固定指数时颜色取自有限支撑，Nat.card 数出该单项式的贡献次数。全系数相等后要求带双向弧条件的 Equiv。https://github.com/lean4human/L4H-20261214-222949-122D-ChromaticQuasisymmetricFunctionsDistinguishDirectedTrees/blob/2fce2a0b1a64f5fe4e94e253ed6d76e61d40f726/lean/targets/proposition/Target.lean#L7-L26",
+          "definitions": "§2.1 Definition 2.1 取正整数正规着色，按弧上颜色严格上升的次数给 t 加权，公式 (2) 以各颜色的出现次数为色变量的指数。冻结 README 第 13 至 17 行明确定义方向、着色、上升及系数相等。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=4 https://github.com/lean4human/L4H-20261214-222949-122D-ChromaticQuasisymmetricFunctionsDistinguishDirectedTrees/blob/2fce2a0b1a64f5fe4e94e253ed6d76e61d40f726/README.md#L13-L17",
+          "hypotheses": "G 和 H 独立取任意有限非空无向简单树，D 和 E 各取底图的任意取向。给定 D、E 后，对任意非负上升次数和任意有限支撑非负色指数比较系数，要求全部相等。",
+          "reviewer": "site-review-Z_5cvTeTkD2Sh6TCVnNL4S_Q8G14PruY_FaBSjPGZQA",
+          "scope": "修订 1 的目标是 Conjecture 1.1，比较任意一对个别取向的完整函数。论文 §5.1 第 611 页讨论其证明方向，§2.2 给出 Conjecture 1.2 到 1.1 的条件蕴含，§5.4 Question 5.5 使用全取向多重集并询问底图可区分性。本次归功核对使用固定论文、登记与相关档案，对 Target 作静态命题核对。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=3 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=6 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=18 https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=20 https://github.com/the-omega-institute/trureturing/blob/a5d293b4afa09518582f059f4c4d38be265dcee4/Problems/aval-djenabou-mcnamara-2023-orientation-multiset.md",
+          "source_statement": "Jean-Christophe Aval、Karimatou Djenabou 与 Peter R. W. McNamara 在《Quasisymmetric functions distinguishing trees》的 §1、期刊第 596 页即 PDF 第 3 页陈述 Conjecture 1.1。原文随即展开为有向树非同构则其染色拟对称函数不同。紧邻该猜想的句子将先前提问归给 [1]。https://alco.centre-mersenne.org/item/10.5802/alco.273.pdf#page=3"
+        },
+        "dependencies": "Target 导入 Mathlib 并使用 Classical 作用域，借助 SimpleGraph、IsTree、Fintype、有限积和过滤、Finsupp、Nat.card 及 Equiv 表述猜想。",
+        "domains": "顶点集分别有限且非空，大小及标号独立。颜色来自全部正整数，经平移用自然数表示。k 可取任意自然数，m 可取任意有限支撑自然数色指数，f 是两顶点类型间的等价。",
+        "evidence": {
+          "audit_sha256": "f83f7dc7a3a47f31e11bf685b8e521bdf53da0eb9fb726b648604184baeee51d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2abd9cd5458d19867681baa2f51a82ac38982942a581dd40c9f5efbacf173898"
+        },
+        "nonvacuity": "每棵有限树可按任意顶点全序定向，并用互异颜色正规着色。沿任意顶点重标搬运取向时，着色与权重同时搬运，得到实际满足系数相等前提的配对。",
+        "preparer": "site-publication-2fce2a0b1a64f5fe4e94e253ed6d76e61d40f726",
+        "reviewer": "site-review-Z_5cvTeTkD2Sh6TCVnNL4S_Q8G14PruY_FaBSjPGZQA",
+        "source_sha256": "c0da9fe0b2146b5c47c1ca5fb8f3951980871a3a552bcc5c41a9c71de10d0376",
+        "target_digest": "c22eccdb1da6c41857b53d48afe7a73fb40117b5b0a3af5d0885c740f03a820c"
+      },
+      "source": {
+        "authors": [
+          "Jean-Christophe Aval",
+          "Karimatou Djenabou",
+          "Peter R. W. McNamara"
+        ],
+        "locator": "Conjecture One dot One in Section One, journal page 596. The coloring invariant is defined in Subsection Two dot One, journal page 597.",
+        "path": "README.md",
+        "prior_credit": "Aval, Djenabou, and McNamara state the conjecture and credit Per Alexandersson and Robin Sulzgruber with posing it earlier. The paper uses Brittney Ellzey’s directed-graph version of the chromatic quasisymmetric function, which agrees with the Shareshian and Wachs invariant for acyclic digraphs.",
+        "revision": "2fce2a0b1a64f5fe4e94e253ed6d76e61d40f726",
+        "sha256": "c0da9fe0b2146b5c47c1ca5fb8f3951980871a3a552bcc5c41a9c71de10d0376"
+      },
+      "state": "ready",
+      "target_digest": "c22eccdb1da6c41857b53d48afe7a73fb40117b5b0a3af5d0885c740f03a820c"
     }
   }
 }
