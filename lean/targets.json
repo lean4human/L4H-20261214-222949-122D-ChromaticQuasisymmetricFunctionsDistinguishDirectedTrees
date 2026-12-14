@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-222949-122D-ChromaticQuasisymmetricFunctionsDistinguishDirectedTrees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c22eccdb1da6c41857b53d48afe7a73fb40117b5b0a3af5d0885c740f03a820c",
+      "source": {
+        "revision": "2fce2a0b1a64f5fe4e94e253ed6d76e61d40f726",
+        "path": "README.md",
+        "sha256": "c0da9fe0b2146b5c47c1ca5fb8f3951980871a3a552bcc5c41a9c71de10d0376",
+        "authors": [
+          "Jean-Christophe Aval",
+          "Karimatou Djenabou",
+          "Peter R. W. McNamara"
+        ],
+        "locator": "Conjecture One dot One in Section One, journal page 596. The coloring invariant is defined in Subsection Two dot One, journal page 597.",
+        "prior_credit": "Aval, Djenabou, and McNamara state the conjecture and credit Per Alexandersson and Robin Sulzgruber with posing it earlier. The paper uses Brittney Ellzey’s directed-graph version of the chromatic quasisymmetric function, which agrees with the Shareshian and Wachs invariant for acyclic digraphs."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ and $H$ be arbitrary finite nonempty undirected simple trees, and let $D$ and $E$ be arbitrary orientations of $G$ and $H$, respectively. Prove that if $X_D(\\mathbf{x},t)=X_E(\\mathbf{x},t)$, then there is a bijection $f\\colon V(G)\\to V(H)$ such that, for all $u,v\\in V(G)$, the arc $u\\to v$ belongs to $D$ if and only if $f(u)\\to f(v)$ belongs to $E$.",
+          "title": "The chromatic quasisymmetric function distinguishes directed trees",
+          "value": "The conjecture asks whether the full proper-coloring invariant with its ascent statistic determines both the underlying tree and the directions of its edges up to isomorphism."
+        },
+        "zh": {
+          "statement": "设 $G$ 和 $H$ 是任意两棵有限非空无向简单树，$D$ 和 $E$ 分别是 $G$ 和 $H$ 的任意取向。证明若 $X_D(\\mathbf{x},t)=X_E(\\mathbf{x},t)$，则存在双射 $f\\colon V(G)\\to V(H)$，使得对任意 $u,v\\in V(G)$，弧 $u\\to v$ 属于 $D$ 当且仅当弧 $f(u)\\to f(v)$ 属于 $E$。",
+          "title": "染色拟对称函数区分有向树",
+          "value": "这个猜想问保留着色上升统计量的完整染色不变量，能否在有向图同构的意义下确定底层树及其每条边的方向。"
+        }
+      }
+    }
+  }
 }
